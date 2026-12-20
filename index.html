@@ -1,0 +1,478 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>선물 월드컵</title>
+<style>
+/* Kakao corporate style (DESIGN.md): canvas #fff, foreground #333, dark #111, muted #888,
+   surface #eee, border #dbdbdb, marketing yellow #fae100. Login yellow #fee500 is not used (no Kakao Login here).
+   KakaoBig/KakaoSmall are not redistributable, so the OS system font stands in. Changes are instant (transition 0s). */
+*{box-sizing:border-box}
+body{margin:0;background:#eee;color:#333;font:14px/21px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:-.2px;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  --yellow:#fae100;--dark:#111;--fg:#333;--muted:#888;--surface:#eee;--pressed:#dfdfdf;--line:#dbdbdb;--error:#d92d20;--green:#111}
+main,details{max-width:480px;margin:24px auto 0}
+main{background:#fff;border-radius:24px;padding:20px 20px 16px}
+header,.row,.brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin:-4px 0 20px;min-height:37px;font-size:13px;color:var(--fg)}
+header>b{background:var(--surface);color:#000;border-radius:999px;padding:4px 12px 5px;font-size:12px;font-weight:700;white-space:nowrap}
+.brand{justify-content:flex-start;font-size:17px;line-height:27px;font-weight:700;color:var(--dark);letter-spacing:-.5px}
+.brand svg{width:28px;height:28px;flex:none}
+main>.brand{margin:4px 0 24px}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-weight:700;color:var(--fg);transition:none}
+button:disabled{cursor:default;color:#aaa;background:var(--surface);border-color:transparent}
+button:not(:disabled):active{background:var(--surface)}
+:focus-visible{outline:2px solid var(--dark);outline-offset:2px}
+/* Marketing hero: yellow block with dark type */
+.hero{background:var(--yellow);border-radius:16px;padding:22px 20px;position:relative;overflow:hidden;color:#000}
+.hero svg{width:30%;max-width:120px;position:absolute;right:4%;bottom:-6%;transform:rotate(-8deg)}
+.hero h1{color:#000;font-size:clamp(22px,6.4vw,28px);line-height:1.4;max-width:70%}
+.hero p{color:rgba(0,0,0,.72);max-width:65%}
+h1{font-size:24px;line-height:34px;font-weight:700;letter-spacing:-.8px;margin:0 0 6px;color:var(--dark)}
+p,small{font-size:14px;line-height:21px;color:var(--muted);margin:0}
+h2{font-size:16px;line-height:24px;margin:0;color:var(--dark)}
+.label{margin:26px 0 10px}
+input{width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:12px;font-size:20px;font-weight:700;text-align:right;padding-right:42px;background:#fff;color:var(--dark)}
+input:focus{border-color:var(--dark);outline:none;box-shadow:0 0 0 1px var(--dark)}
+.money{position:relative}.money b{position:absolute;right:16px;top:16px}
+/* Category chips: milestone-filter pill (#eee, 30px radius, 700). Selected = dark tag (#111 / #fff). */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button::before{content:"✓";display:inline-block;width:1.1em;visibility:hidden}
+.chips button[aria-pressed="true"]::before{visibility:visible}
+.chips button{min-height:44px;border-radius:30px;font-size:15px;padding:9px 16px 10px 10px;background:var(--surface);color:#000;border:0}
+.chips button:not(:disabled):active{background:var(--pressed)}
+.chips .active,.chips .active:not(:disabled):active{background:var(--dark);color:#fff}
+/* Primary CTA: marketing yellow, black label */
+.primary{width:100%;min-height:54px;border:0;background:var(--yellow);color:#000;font-size:17px;padding:15px;border-radius:16px}
+.primary:not(:disabled):active{background:#ecd400}
+.primary:disabled{background:var(--surface);color:#aaa}
+.link{background:none;border:0;padding:8px 6px;color:var(--fg);font-size:14px;font-weight:400;text-decoration:underline;text-underline-offset:4px;border-radius:8px}
+.link:not(:disabled):active{background:none;color:var(--dark)}
+.bottom{position:sticky;bottom:0;background:#fff;padding:12px 0 calc(8px + env(safe-area-inset-bottom));margin-top:12px;z-index:2}
+.bottom>p{color:var(--fg)}
+.note{background:#fff3f2;color:#b42318;margin:12px 0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:21px;text-align:left}
+.note input{margin-top:8px;font-size:13px;font-weight:400;text-align:left;padding:10px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.item{position:relative;padding:12px 4px}
+.item small{display:block;font-weight:400}
+.art{height:98px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.art svg{height:100%;width:100%}
+/* Selected product: dark 2px frame + yellow check badge */
+.item.active{border-color:var(--dark);box-shadow:inset 0 0 0 1px var(--dark);background:#fff}
+.item.active:before{content:'✓';position:absolute;z-index:1;border-radius:50%;right:8px;top:8px;color:#000;background:var(--yellow);border:2px solid #000;width:26px;height:26px;line-height:22px;font-size:14px;font-weight:700}
+.center{text-align:center}
+.big .art{height:152px;margin:16px auto;font-size:86px}.big{padding:8px 0 14px}
+.result{background:var(--yellow);margin:16px 0 8px;border-radius:16px;padding:18px 16px 12px;color:#000}
+.result>strong{display:inline-block;background:var(--dark);color:#fff;border:2px solid #fff;border-radius:16px;padding:4px 12px 5px;font-size:13px;line-height:19px}
+.result .art{background:#fff;border-radius:12px}
+.result b{display:block;font-size:22px;line-height:31px;color:#000;margin-top:4px}
+.line{border-top:1px solid var(--surface);padding:14px 0;color:var(--fg)}
+.line>span{color:var(--muted);flex:none}
+.line b{max-width:71%;text-align:right;color:var(--dark)}
+.progress{display:flex;gap:4px;margin-bottom:20px}
+.progress i{height:6px;background:var(--surface);flex:1;border-radius:999px}
+.progress .done{background:var(--dark)}
+.duel{padding:22px 0 18px}.duel .art{height:130px}
+.duel button{font-size:18px;padding:24px 0}
+.duel button:disabled{opacity:1}
+.duel button.active{background:#fff}
+details{font-size:13px;color:var(--muted);margin:16px auto 32px;padding:0 12px}
+summary{text-align:center}
+select{margin:12px 0;padding:10px;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--fg)}
+details p{font-size:12px;line-height:18px}
+@media(hover:hover){
+  button:not(:disabled):hover{background:var(--surface)}
+  .chips button:not(:disabled):hover{background:var(--pressed)}
+  .chips .active:not(:disabled):hover{background:rgba(17,17,17,.75)}
+  .primary:not(:disabled):hover{background:var(--yellow)}
+  .item:not(:disabled):hover{background:#fff;border-color:var(--dark)}
+  .link:not(:disabled):hover,a:hover{background:none;color:var(--dark)}
+}
+@media(max-width:510px){body{background:#fff}main{margin:0 auto;padding:16px 16px 12px;border-radius:0}.hero{padding:20px 18px}.chips button{padding:9px 14px 10px 8px}.duel .art{height:110px}details{margin-top:4px}h1{font-size:22px;line-height:31px}}
+.money{width:46%;font-size:13px;color:var(--muted)}.money b{top:auto;bottom:14px;color:var(--dark)}
+.money input{font-size:18px;padding:11px 32px 11px 4px;margin-top:5px}
+.source{font-size:12px;line-height:18px;margin-top:10px;color:var(--muted)}
+#count{margin-top:16px;color:var(--dark);font-weight:700}
+.art img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+.art{position:relative}
+.art img{position:absolute;inset:0;opacity:0}
+.art img.ready{opacity:1}
+.art img.ready+svg{display:none}
+.art img+svg{width:48px;opacity:.55}
+.item{width:100%;padding:8px 8px 10px;line-height:1.4;overflow-wrap:anywhere;color:var(--fg);font-weight:400;font-size:13px;border-radius:12px}
+.item .art{background:#f7f7f7;border-radius:8px}
+.art{margin-bottom:10px;height:135px}
+.card{display:flex;flex-direction:column;text-align:center}
+.card button{flex:1}
+.card strong{display:block;margin-top:6px;color:var(--dark);font-size:15px}
+.card small{font-size:12px;margin:2px 4px 4px;color:var(--muted)}
+.card a,.line a,.result a{display:inline-block;padding:8px 0;color:var(--fg);font-size:13px;text-underline-offset:3px}
+.line a{color:var(--dark)}
+.result a{font-size:15px;color:#000;font-weight:700}
+.duel button{font-size:15px;padding:12px 8px;color:var(--dark);font-weight:700}
+.label .link{flex-shrink:0}
+.label b{font-size:14px;color:var(--dark)}
+.line b{font-size:14px}
+.money input[aria-invalid="true"]{border-color:var(--error);box-shadow:0 0 0 1px var(--error);background:#fff}
+</style><main id="app" aria-live="polite"></main>
+<details><summary>시제품 안내 · 예외 상황 체험</summary><select id="demo" aria-label="상황 선택"><option>처음부터 체험</option><option>01 카테고리 조회 실패</option><option>02 상품 부족</option><option>03 후보 3개 선택</option><option>04 공유 취소</option><option>05 결승 선택 전송 오류</option><option>06 참여 완료 전 결과 확인</option></select><p>카카오톡 선물하기의 일부 실제 상품을 연결했습니다. 가격은 마지막 조회 기준이며 실시간 재고는 반영하지 않습니다. 파일로 열면 같은 브라우저에서만 결과를 확인할 수 있습니다. 서버 주소로 접속하면 같은 주소를 열 수 있는 기기끼리 결과를 공유합니다.</p></details>
+<script>
+const art=[
+'<rect x="35" y="18" width="30" height="67" rx="9" fill="#fae100"/><rect x="32" y="15" width="36" height="12" rx="4" fill="#111"/><path d="M35 45h30v22H35z" fill="#fff"/><path d="M46 55l4 4 6-7" fill="none"/>',
+'<path d="M59 39Q94 31 83 56Q79 65 60 65" fill="none" stroke-width="8"/><path d="M21 32H68V64Q66 79 54 79H35Q21 78 21 62Z" fill="#fae100"/><ellipse cx="44.5" cy="32" rx="23.5" ry="6" fill="#fff"/><path d="M37 53q7 10 15 0" fill="none"/>',
+'<path d="M50 42v33M33 78q17-12 34 0v4H33z" fill="#c9c9c9"/><path d="M16 49a34 34 0 0 1 68 0z" fill="#fae100"/><path d="M68 49v12"/><circle cx="68" cy="63" r="3" fill="#fae100"/>',
+'<path d="M45 39L28 10M53 39L68 13M48 37L46 9" fill="none"/><path d="M40 33H60V47Q74 50 74 60V79Q74 84 69 84H31Q26 84 26 79V60Q26 50 40 47Z" fill="#eee"/><rect x="37" y="31" width="26" height="10" rx="3" fill="#111"/><rect x="36" y="57" width="28" height="17" rx="2" fill="white"/>',
+'<path d="M50 36C-2 14 42-6 50 36C58-6 102 14 50 36Z" fill="#111"/><rect x="18" y="39" width="64" height="46" rx="5" fill="#fff"/><rect x="12" y="32" width="76" height="16" rx="4" fill="#fae100"/><path d="M43 32H57V85H43Z" fill="#111"/>',
+'<circle cx="50" cy="50" r="36" fill="#fae100"/><path d="M50 25V51L68 60" stroke-width="5" fill="none"/><circle cx="50" cy="51" r="4" fill="#111"/>'
+]
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 100 100" stroke="#111" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">'+art[i]+'</svg>'
+const logo='<div class="brand">'+icon(4)+'선물 월드컵</div>'
+const stock=[{"id": 13772143, "category": "리빙", "title": "'NEW'[단독] 리락쿠마 페이스 머그 텀블러 360ml 보온 보냉 캐릭터 생일 응원 학생 직장인 따뜻한 겨울 연말 크리스마스", "price": 22000, "image": "https://st.kakaocdn.net/product/gift/product/20261211104314_998ca7500a9b48bca51578aa9157925c.jpg", "date": "2026-12-20"}, {"id": 11850163, "category": "리빙", "title": "[SET] 타블도트 모닝 플레이트 3P 선물세트 귀여준 종지 세트 과일 야채모양 생일 집들이선물", "price": 24500, "image": "https://st.kakaocdn.net/product/gift/product/20260506161407_baef212679eb43c19e2293d9160ef2f1.jpg", "date": "2026-12-20"}, {"id": 4926192, "category": "리빙", "title": "[단독패키지] 그랑핸드 사쉐 40g (8종 택 1)", "price": 18000, "image": "https://st.kakaocdn.net/product/gift/product/20261125100531_46b9195d3a2e4767aa95ae5272dc73b0.jpg", "date": "2026-12-20"}, {"id": 2228723, "category": "리빙", "title": "2026 크리스마스 디퓨저 200ml 2개입 선물세트 X 1개 + 메세지카드 증정", "price": 11800, "image": "https://st.kakaocdn.net/product/gift/product/20261216151801_4f2decbc283f4f219d9250e1d8d7d2bd.jpg", "date": "2026-12-20"}, {"id": 11016619, "category": "리빙", "title": "*홀리데이 토퍼 증정* 로에 스톤 디퓨저 - 하쉬그린, 화이트셔츠", "price": 26100, "image": "https://st.kakaocdn.net/product/gift/product/20261113204113_e78986cc2b2b4ac78e5e869f328bf05b.jpg", "date": "2026-12-20"}, {"id": 11106499, "category": "리빙", "title": "[스탠리공식유통사] 퀜처 H2.0 플로우스테이트 텀블러 887ml", "price": 44100, "image": "https://st.kakaocdn.net/product/gift/product/20260729091040_ca51c4a06b204424bf3dc28c712b0b90.png", "date": "2026-12-20"}, {"id": 11483949, "category": "리빙", "title": "[스탠리공식유통사] 카페 투 고 트래블 머그 354ml", "price": 35000, "image": "https://st.kakaocdn.net/product/gift/product/20260622155254_33c313312b39498991e49e561c7d8efe.png", "date": "2026-12-20"}, {"id": 7343467, "category": "리빙", "title": "[단독/선물포장] 그랑핸드 사쉐 2P SET (6종 택 2)", "price": 36000, "image": "https://st.kakaocdn.net/product/gift/product/20261119171305_e5fad14e940345478c595b7ed74aa375.jpg", "date": "2026-12-20"}, {"id": 2338456, "category": "리빙", "title": "[선물포장] 1221 왁스 타블렛 2개입 (9종 택1)", "price": 46550, "image": "https://st.kakaocdn.net/product/gift/product/20260928100725_17b13595a8a34e70b77756b760ffc2b3.png", "date": "2026-12-20"}, {"id": 9152146, "category": "리빙", "title": "[선물 포장] 플르부아 헬로키티 디퓨저 & 핸드크림 세트 (6종 중 택1)", "price": 33000, "image": "https://st.kakaocdn.net/product/gift/product/20261119104306_ebb7ffd020b14e71a61fc3ceb35fc668.jpg", "date": "2026-12-20"}, {"id": 11190291, "category": "교환권", "title": "카페 아메리카노 T 2잔 + 딸기 촉촉 초코 생크림 케이크", "price": 17700, "image": "https://st.kakaocdn.net/product/gift/product/20261109135237_d4d9ccbbb56d44caa57c9edb84fe6fd3.jpg", "date": "2026-12-20"}, {"id": 14684275, "category": "교환권", "title": "카페 아메리카노 T 2잔 + 부드러운 생크림 카스텔라", "price": 14600, "image": "https://st.kakaocdn.net/product/gift/product/20261126102601_f4c608f453cf4a689874ede48f5a5556.jpg", "date": "2026-12-20"}, {"id": 14149351, "category": "교환권", "title": "생크림 쉬폰 + 아메리카노 R 2잔", "price": 13770, "image": "https://st.kakaocdn.net/product/gift/product/20260921160652_cfd945ca2943431f8fa9e7fe2fa445c6.png", "date": "2026-12-20"}, {"id": 11526210, "category": "교환권", "title": "떠먹는 스트로베리 초콜릿 생크림 + 아메리카노 R 2잔", "price": 16600, "image": "https://st.kakaocdn.net/product/gift/product/20260921144019_bdb5d65462224bba9197e3618641cee1.png", "date": "2026-12-20"}, {"id": 13334067, "category": "교환권", "title": "카페 아메리카노 T + 초콜릿 크런치 케이크", "price": 12000, "image": "https://st.kakaocdn.net/product/gift/product/20261109135729_e6789909fa504ca1be70bb2323276ee6.jpg", "date": "2026-12-20"}, {"id": 11526224, "category": "교환권", "title": "떠먹는 스트로베리 초콜릿 생크림 + 아메리카노 R", "price": 11900, "image": "https://st.kakaocdn.net/product/gift/product/20260921144002_76168ffa99384ada90ef1f1ed64e0fcb.png", "date": "2026-12-20"}, {"id": 11555337, "category": "교환권", "title": "황올반+BBQ양념반+콜라1.25L", "price": 23500, "image": "https://st.kakaocdn.net/product/gift/product/20250520135853_db246c8838564b2a8be2052eea9eb1e2.jpg", "date": "2026-12-20"}, {"id": 14705121, "category": "교환권", "title": "뿌링클+치즈볼+코카-콜라제로1.25L", "price": 24500, "image": "https://st.kakaocdn.net/product/gift/product/20261021171920_686b3c189ffc4e20a2fbd0967195ead1.png", "date": "2026-12-20"}, {"id": 14637144, "category": "교환권", "title": "홀리데이 스트로베리 퀸", "price": 29950, "image": "https://st.kakaocdn.net/product/gift/product/20261201091624_7669cccc48db4521aa5affc6cf5fd3ef.jpg", "date": "2026-12-20"}, {"id": 12165289, "category": "상품권·이용권", "title": "기프트카드 2만원권", "price": 20000, "image": "https://st.kakaocdn.net/product/gift/product/20260617090450_73d3ba63719046a89ed27f18a94daecd.jpg", "date": "2026-12-20"}, {"id": 14693059, "category": "상품권·이용권", "title": "파리바게뜨 제품교환권 36,000원", "price": 28800, "image": "https://st.kakaocdn.net/product/gift/product/20261124163209_9408779abc0e408686d5ffe941d20a40.jpg", "date": "2026-12-20"}, {"id": 9245998, "category": "뷰티", "title": "[선물포장] 핸드 크림 30ML", "price": 34000, "image": "https://st.kakaocdn.net/product/gift/product/20261210143854_2f2c7314754249c4bef6fcddd1b44b68.jpg", "date": "2026-12-20"}, {"id": 13873329, "category": "뷰티", "title": "[NEW/각인] '수분 플럼핑' 누드 립밤 or 누드 글로스(+센티드 핸드크림, 하트 미러 키링 증정)", "price": 36000, "image": "https://st.kakaocdn.net/product/gift/product/20261211103332_485d0fc3a90148ef881a591e95783c9e.jpg", "date": "2026-12-20"}, {"id": 6211709, "category": "식품", "title": "[축하해요] 스타벅스 더블 초콜릿 케이크 (BEST 케이크) (진한 다크 가나슈 크림)", "price": 31350, "image": "https://st.kakaocdn.net/product/gift/product/20261217175122_7748354ea9b84a2493b27017006cb8f3.png", "date": "2026-12-20"}, {"id": 3722267, "category": "식품", "title": "국내 최고급 품종, 프리미엄 우수산지 금실 딸기 750g이상(24-35과/특품)", "price": 30000, "image": "https://st.kakaocdn.net/product/gift/product/20261217152740_8a87cc12cac04601bfaadee5613ea3f4.jpg", "date": "2026-12-20"}, {"id": 2370524, "category": "식품", "title": "[단독]하겐다즈 프리미엄 수제 아이스크림 케이크 리얼블랑 (바닐라+벨지안초코)", "price": 29900, "image": "https://st.kakaocdn.net/product/gift/product/20261125161347_3387ca680da04c1cab3530b1ab8d43b3.jpg", "date": "2026-12-20"}, {"id": 14729060, "category": "디지털·가전", "title": "[BOOIE] 부이 마그네틱 보조배터리 헬로키티 에디션 - 레드,핑크 12/18-25 기간한정 흔드는 붕어빵 핫팩 10매 증정", "price": 39000, "image": "https://st.kakaocdn.net/product/gift/product/20261215183104_9ce56909bd074045a6c76d46bf882809.jpeg", "date": "2026-12-20"}]
+// end stock
+const catalogAPI=document.querySelector('meta[name="catalog-api"]')?.content
+let catalogRequest
+function cancelLookup(){
+  catalogRequest?.abort()
+  catalogRequest=null
+}
+
+const categories=['교환권','상품권·이용권','뷰티','패션','식품','리빙','레저·스포츠','책·음반티켓','유아동·반려','디지털·가전','카카오프렌즈'].filter(c=>stock.some(x=>x.category===c))
+const short=['리락쿠마 머그 텀블러 360ml','타블도트 모닝 플레이트 3P','그랑핸드 사쉐 40g','코코도르 디퓨저 200ml 2개','로에 스톤 디퓨저','스탠리 퀜처 텀블러 887ml','스탠리 트래블 머그 354ml','그랑핸드 사쉐 2개','산타마리아노벨라 왁스 타블렛','플르부아 디퓨저 & 핸드크림','스타벅스 초코 케이크와 커피 2잔','스타벅스 카스텔라와 커피 2잔','투썸 생크림 쉬폰과 커피 2잔','투썸 딸기 초코 생크림과 커피 2잔','스타벅스 초콜릿 크런치 세트','투썸 딸기 초코 생크림과 커피','BBQ 반반치킨과 콜라','BHC 뿌링클과 치즈볼 세트','뚜레쥬르 스트로베리 퀸','올리브영 기프트카드 2만 원','파리바게뜨 교환권 36,000원','조말론 핸드 크림 30ml','헤라 누드 립밤 또는 글로스','스타벅스 더블 초콜릿 케이크','온브릭스 금실 딸기 750g','하겐다즈 리얼블랑 케이크','부이 마그네틱 보조배터리']
+const labels=Object.fromEntries([13772143,11850163,4926192,2228723,11016619,11106499,11483949,7343467,2338456,9152146,11190291,14684275,14149351,11526210,13334067,11526224,11555337,14705121,14637144,12165289,14693059,9245998,13873329,6211709,3722267,2370524,14729060].map((id,i)=>[id,short[i]]))
+const escapeText=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const nameOf=i=>escapeText(labels[stock[i].id]||stock[i].title)
+const link=(i,t)=>'<a target="_blank" rel="noopener noreferrer" href="https://gift.kakao.com/product/'+stock[i].id+'" title="'+escapeText(stock[i].title)+'">'+t+' ↗</a>'
+const summary=()=>[...new Set(selected.map(i=>stock[i].category))].join(' · ')
+const match=x=>cats.includes(x.category)&&x.price>=low&&x.price<=budget&&!x.stale
+// Keep stock indices stable for the existing tournament. Filter before deduplication
+// so a product listed in multiple categories can match any selected category.
+function matchingProducts(){
+  const byId=new Map()
+  stock.forEach((product,index)=>{
+    if(match(product)&&!byId.has(product.id))byId.set(product.id,index)
+  })
+  return byId
+}
+let low,cats
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ko-KR'),btn=(t,f,c='',d=false)=>'<button class="'+c+'" onclick="'+f+'" '+(d?'disabled':'')+'>'+t+'</button>',cta=(t,f,d)=>'<div class="bottom">'+btn(t,f,'primary',d)+'</div>',note=t=>'<div class="note" role="alert">'+t+'</div>',row=(x,y)=>'<div class="row line"><span>'+x+'</span><b>'+y+'</b></div>',title=(x,y='')=>'<h1>'+x+'</h1><p>'+y+'</p>'
+let step,budget,selected,id,issue,round,next,losers,game,pending,locked,notice,visitor=false,local={}
+const valid=()=>[2,4,8].includes(selected.length)
+
+function priceError(value,label){
+  if(value==='')return label+'를 입력해 주세요.'
+  if(typeof value!=='number')return label+'는 원 단위 숫자로 입력해 주세요.'
+  if(value<10000||value>50000)return label+'는 10,000원 이상 50,000원 이하로 입력해 주세요.'
+  return ''
+}
+function pic(i){const x=stock[i];return '<div class="art">'+(x.image?'<img src="'+escapeText(x.image)+'" referrerpolicy="no-referrer" alt="" onload="this.classList.add(&quot;ready&quot;)" onerror="this.parentElement.setAttribute(&quot;aria-label&quot;,&quot;상품 이미지 대신 기본 선물 그림&quot;);this.remove()">':'')+icon(4)+'</div>'}
+const originalStock=stock.slice()
+function reset(){
+  cancelLookup();clearTimeout(poll);version++;cupResult=null;creating=false;sending=false
+  stock.splice(0,stock.length,...originalStock)
+  step=0;cats=["리빙","교환권"];low=10000;budget=30000;selected=[];issue=0;notice='';locked=false;pending=null;visitor=false;id='';$('demo').selectedIndex=0}
+function go(n){step=n;notice='';draw();scrollTo(0,0);watch()}
+function setup(){
+const field=(k,t,n)=>'<label class="money">'+t+'<input id="price'+k+'" aria-label="'+t+'" aria-describedby="err" inputmode="numeric" value="'+escapeText(fmt(n))+'" onfocus="this.select()" oninput="edit(this,'+k+')"><b>원</b></label>'
+return '<div class="hero">'+title('생일 선물을<br>골라 볼까요?','친구가 둘 중 하나씩 골라요.')+icon(4)+'</div><div class="row label"><h2>선물 가격대</h2><small>1만~5만 원</small></div><div class="row">'+field(0,'최저가',low)+'<span style="margin-top:22px">~</span>'+field(1,'최고가',budget)+'</div><div id="err"></div><div class="row label"><h2 id="categoryTitle">카테고리</h2><small>여러 개 선택 가능 · <span id="categoryTotal" aria-live="polite">'+cats.length+'개 선택</span></small></div>'+(issue===1?note('카테고리를 불러오지 못했어요. 가격대는 그대로예요.')+btn('다시 불러오기','issue=0;draw()','link'):'<div class="chips" role="group" aria-labelledby="categoryTitle">'+categories.map((c,i)=>'<button type="button" aria-label="'+c+'" aria-pressed="'+cats.includes(c)+'" onclick="pick('+i+',this)" class="'+(cats.includes(c)?'active':'')+'">'+c+'</button>').join('')+'</div>')+'<p id="count"></p><div id="lookupError"></div><div class="bottom"><button class="primary" id="see" onclick="browse()">선물 후보 보기</button></div><p class="center source">카카오톡 선물하기 · '+new Set(stock.filter(x=>!x.stale).map(x=>x.id)).size+'개 상품 · '+(stock.find(x=>!x.stale)?.date||'기록 없음')+' 조회<br>현재 가격과 재고는 상품 페이지에서 확인해 주세요.</p>'
+}
+function pick(i,button){
+  const category=categories[i]
+  const active=!cats.includes(category)
+  cats=active?[...cats,category]:cats.filter(c=>c!==category)
+  button.classList.toggle('active',active)
+  button.setAttribute('aria-pressed',String(active))
+  $('categoryTotal').textContent=cats.length+'개 선택'
+  check()
+}
+function edit(el,upper){
+  const digits=el.value.replaceAll(',','').trim()
+  const before=el.value.slice(0,el.selectionStart).replace(/[^0-9]/g,'').length
+  const value=/^\d{1,7}$/.test(digits)?Number(digits):digits
+  if(upper)budget=value
+  else low=value
+  const formatted=fmt(value)
+  if(el.value!==formatted){
+    // Preserve the number of digits to the right when the separator moves.
+    let caret=formatted.length
+    for(let right=digits.length-before;right>0&&caret>0;){
+      if(formatted[--caret]!==',')right--
+    }
+    el.value=formatted
+    el.setSelectionRange(caret,caret)
+  }
+  check()
+}
+function check(){
+  cancelLookup()
+  $('lookupError').replaceChildren()
+  $('see').textContent='선물 후보 보기' 
+  const minError=priceError(low,'최저가')
+  const maxError=priceError(budget,'최고가')
+  const reversed=!minError&&!maxError&&low>budget
+  const message=reversed?'최저가가 최고가보다 높아요. 최저가를 낮추거나 최고가를 높여 주세요.':
+    [minError,maxError].filter(Boolean).join(' ')
+  $('price0').setAttribute('aria-invalid',String(!!minError||reversed))
+  $('price1').setAttribute('aria-invalid',String(!!maxError||reversed))
+  if($('err').textContent!==message)$('err').innerHTML=message?note(message):''
+  $('see').disabled=!!message||!cats.length||issue===1
+  $('count').textContent=issue===1||message?'':!cats.length?'카테고리를 하나 이상 골라 주세요.':'조건에 맞는 선물 '+matchingProducts().size+'개'
+  return !$('see').disabled
+}
+function validCatalog(rows){
+  return Array.isArray(rows)&&rows.some(x=>x&&!x.stale)&&rows.every(x=>
+    x&&Number.isSafeInteger(x.id)&&x.id>0&&Number.isSafeInteger(x.price)&&x.price>=0&&
+    typeof x.category==='string'&&typeof x.title==='string'&&
+    typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&
+    (!x.image||typeof x.image==='string'))
+}
+async function browse(){
+  if(catalogRequest||!check())return
+  const request=new AbortController()
+  catalogRequest=request
+  $('see').disabled=true
+  $('see').textContent='선물 목록을 불러오는 중…'
+  const timeout=setTimeout(()=>request.abort(),8000)
+  try{
+    if(catalogAPI){
+      const response=await fetch(catalogAPI,{signal:request.signal,cache:'no-store'})
+      if(!response.ok)throw Error('catalog')
+      const rows=await response.json()
+      if(catalogRequest!==request)return
+      if(!validCatalog(rows))throw Error('catalog')
+      const ids=selected.map(i=>stock[i].id)
+      stock.splice(0,stock.length,...rows)
+      selected=ids.map(id=>stock.findIndex(x=>x.id===id)).filter(i=>i>=0)
+    }else if(!validCatalog(stock))throw Error('catalog')
+  }catch(error){
+    if(catalogRequest!==request)return
+    $('count').textContent=''
+    $('lookupError').innerHTML=note(catalogAPI?
+      '선물 목록을 불러오지 못했어요. 연결 상태를 확인한 뒤 다시 시도해 주세요.':
+      '저장된 상품 목록을 읽을 수 없어요. 상품 정보를 갱신한 뒤 파일을 다시 열어 주세요.')
+    $('see').disabled=false
+    $('see').textContent='다시 불러오기'
+    return
+  }finally{
+    clearTimeout(timeout)
+    if(catalogRequest===request)catalogRequest=null
+  }
+  const products=matchingProducts()
+  selected=selected.map(i=>products.get(stock[i].id)).filter(i=>i!==undefined)
+  go(1)
+}
+function toggle(i){
+  if(step!==1||creating||!stock[i]||!match(stock[i]))return
+  if(selected.includes(i))selected=selected.filter(j=>j!==i)
+  else if(selected.length<8&&!selected.some(j=>stock[j].id===stock[i].id))selected.push(i)
+  else return
+  draw()
+  document.querySelector('[data-index="'+i+'"]')?.focus({preventScroll:true})
+}
+function list(){
+const products=matchingProducts()
+const n=selected.length,total=products.size
+const shortage=total===0?'조건에 맞는 선물이 없어요.':'조건에 맞는 선물이 1개뿐이에요.'
+const msg=n<2?'선물을 '+(2-n)+'개 더 골라 주세요.':n===8?'최대 8개까지 고를 수 있어요.':valid()?n-1+'번 선택하면 우승 선물이 정해져요.':(n-(n===3?2:4))+'개를 빼'+(total>=(n===3?4:8)?'거나 '+((n===3?4:8)-n)+'개를 더 골라':'')+' 주세요.'
+const cards=Array.from(products.values(),i=>{
+  const x=stock[i]
+  const info=pic(i)+'<small>'+escapeText(x.category)+'</small>'+nameOf(i)+'<strong>'+fmt(x.price)+'원</strong>'
+  const active=selected.includes(i)
+  return '<div class="card">'+'<button type="button" data-index="'+i+'" aria-pressed="'+active+'" class="item '+(active?'active':'')+'" onclick="toggle('+i+')" '+(n===8&&!active?'disabled':'')+'>'+info+'</button>'+link(i,'카카오에서 보기')+'</div>'
+})
+return (total<2?title(shortage,'대결하려면 선물이 최소 2개 필요해요.'):title('선물 후보를 골라 주세요','2개, 4개 또는 8개를 선택할 수 있어요.'))+
+  '<div class="row label"><b>'+cats.join(' · ')+'<br>'+fmt(low)+'원 ~ '+fmt(budget)+'원 · 총 '+total+'개</b>'+(total<2?'':btn('조건 변경','go(0)','link'))+'</div>'+
+  '<div class="grid">'+cards.join('')+'</div>'+
+  '<div class="bottom center">'+(total<2?note('가격 범위를 넓히거나 카테고리를 더 골라 보세요.')+btn('예산·카테고리 변경','go(0)','primary'):'<p style="margin-bottom:9px">'+msg+'</p>'+btn(n+'개 선택 · 월드컵 만들기','create()','primary',!valid()))+'</div>'}
+let cupResult=null,historyIds=[],poll,version=0,creating=false,sending=false
+const serverMode=()=>!!catalogAPI&&!issue
+function role(value){
+  try{
+    const key='role:'+id
+    if(value)sessionStorage.setItem(key,value)
+    return sessionStorage.getItem(key)
+  }catch{return value}
+}
+async function api(path,body){
+  const controller=new AbortController()
+  const timeout=setTimeout(()=>controller.abort(),8000)
+  try{
+    const res=await fetch('/api/cups'+path,{cache:'no-store',signal:controller.signal,
+      ...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
+    if(!res.ok)throw Error(String(res.status))
+    return await res.json()
+  }finally{clearTimeout(timeout)}
+}
+function loadCup(cup){
+  id=cup.id
+  stock.splice(0,stock.length,...cup.items)
+  selected=stock.map((_,i)=>i)
+  if(cup.result)accept(cup.result)
+}
+function accept(result){
+  const index=productId=>stock.findIndex(p=>p.id===productId)
+  cupResult={winner:index(result.winner),losers:Object.fromEntries(
+    Object.entries(result.losers).map(([k,ids])=>[k,ids.map(index)]))}
+}
+async function create(){
+  if(creating||!valid())return
+  const ids=selected.map(i=>stock[i].id)
+  if(!serverMode()){
+    id='gift-'+Date.now().toString(36)+'-'+ids.join('.')
+    if(!issue){history.replaceState(null,'','#'+id);$('demo').closest('details').hidden=true}
+    return go(2)
+  }
+  const run=version
+  creating=true
+  document.querySelectorAll('main button').forEach(b=>b.disabled=true)
+  document.querySelector('.bottom .primary').textContent='월드컵 만드는 중…'
+  try{
+    const cup=await api('',{low,budget,cats,ids})
+    if(run!==version)return
+    loadCup(cup)
+    history.replaceState(null,'','#cup-'+id);$('demo').closest('details').hidden=true
+    go(2)
+  }catch(e){
+    if(run!==version)return
+    draw()
+    document.querySelector('.bottom').insertAdjacentHTML('afterbegin',note(e.message==='400'?
+      '상품 조건이 변경됐어요. 조건 변경에서 다시 조회해 주세요.':'저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요.'))
+  }finally{if(version===run)creating=false}
+}
+function saved(){
+  if(serverMode())return cupResult
+  try{return JSON.parse(localStorage.getItem(id))||local[id]}catch{return local[id]}
+}
+function shareUrl(){
+  const url=new URL(location.href)
+  url.hash=serverMode()?'cup-'+id:id
+  url.search=''
+  return url.href
+}
+function shareScreen(){
+  const hint=serverMode()?'링크가 있는 사람은 누구나 결과를 볼 수 있어요.':'파일로 연 경우 같은 기기와 브라우저에서만 확인할 수 있어요.'
+  const localOnly=serverMode()&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+  return title('월드컵을 만들었어요','선물을 받을 친구 한 명에게 링크를 보내세요.')+
+    '<div class="big"><div class="art">'+icon(4)+'</div></div>'+row('생일 선물',summary()+' · 후보 '+selected.length+'개')+
+    row('친구가 고를 횟수',(selected.length-1)+'번')+'<p>'+hint+'</p>'+
+    (localOnly?note('현재 주소는 이 기기 전용이에요. 다른 기기와 공유하려면 두 기기에서 열리는 서버 주소로 접속해 주세요.'):'')+
+    (notice?note(notice):'')+cta('링크 공유하기','share()')+
+    '<div class="row">'+btn('링크 복사','share(true)','link')+btn('역할 선택','go(5)','link')+btn('결과 확인',"chooseRole(1)",'link')+'</div>'
+}
+async function share(copy=false){
+  const url=shareUrl(),run=version
+  let message
+  try{
+    if(!copy&&serverMode()&&navigator.share){
+      await navigator.share({title:'선물 월드컵',url})
+      return
+    }
+    await navigator.clipboard.writeText(url)
+    message='참여 링크를 복사했어요.'
+  }catch(e){
+    message=e.name==='AbortError'?'공유를 취소했어요. 같은 링크를 다시 공유할 수 있어요.':
+      '아래 링크를 직접 복사해 주세요.<input readonly aria-label="참여 링크" onclick="this.select()" value="'+escapeText(url)+'">'
+  }
+  if(version===run&&step===2){notice=message;draw()}
+}
+function roles(){
+  return title('어떤 역할로 들어오셨나요?',summary()+' · 선물 '+selected.length+'개')+
+    '<div class="big"><div class="art">'+icon(4)+'</div></div>'+
+    '<p>친구 한 명의 결과만 저장돼요. 여러 명이 참여해도 먼저 끝낸 결과가 확정돼요.</p>'+
+    cta('선물 받는 친구 · 대결 시작','chooseRole(2)')+
+    btn('선물 준비한 사람 · 결과 확인','chooseRole(1)','link')
+}
+function chooseRole(n){
+  if(saved())return go(4)
+  role(n===1?'creator':'friend')
+  if(n===1){visitor=false;go(4)}
+  else{visitor=true;start()}
+}
+function retry(){if(sending)return;const i=pending;pending=null;issue=0;choose(i)}
+async function choose(i){
+  if(locked||step!==3||pending!==null||!round.slice(0,2).includes(i))return
+  if(issue===5){pending=i;draw();return}
+  locked=true
+  const size=round.length+2*next.length,run=version
+  if(size===2&&serverMode()){
+    sending=true;pending=i;draw()
+    try{
+      const data=await api('/'+id+'/result',{choices:[...historyIds,stock[i].id]})
+      if(run!==version)return
+      accept(data.result)
+      go(4)
+    }catch{
+      if(run===version){sending=false;locked=false;draw();watch()}
+    }
+    return
+  }
+  historyIds.push(stock[i].id)
+  const pair=round.splice(0,2)
+  ;(losers[size]??=[]).push(pair.find(j=>j!==i))
+  next.push(i);game++
+  if(!round.length){round=next;next=[]}
+  if(round.length===1){
+    local[id]=saved()||{winner:i,losers}
+    try{localStorage.setItem(id,JSON.stringify(local[id]))}catch{}
+    go(4)
+  }else{
+    draw()
+    setTimeout(()=>{if(version===run)locked=false},350)
+  }
+}
+function watch(){
+  clearTimeout(poll)
+  if(!serverMode()||!id||saved()||![2,3,4,5].includes(step))return
+  const run=version
+  poll=setTimeout(async()=>{
+    if(sending)return
+    try{
+      const cup=await api('/'+id)
+      if(run!==version||sending)return
+      if(cup.result){accept(cup.result);go(4);return}
+      if(step===4&&notice){notice='';draw()}
+    }catch{
+      if(run!==version)return
+      if(step===4){notice='연결을 확인해 주세요. 결과를 다시 확인하고 있어요.';draw()}
+    }
+    watch()
+  },3000)
+}
+function openError(missing){
+  $('app').innerHTML=logo+title(missing?'월드컵을 찾을 수 없어요':'월드컵을 열지 못했어요',
+    missing?'공유받은 링크가 맞는지 확인해 주세요.':'연결을 확인한 뒤 다시 시도해 주세요.')+
+    (missing?'':cta('다시 시도','init()'))+btn('처음으로','location.replace(location.pathname)','link')
+}
+async function init(){
+  reset()
+  const run=version
+  $('demo').closest('details').hidden=!!location.hash
+  if(!location.hash)return draw()
+  if(serverMode()){
+    const key=location.hash.match(/^#cup-([a-f0-9-]{36})$/)
+    if(!key)return openError(true)
+    $('app').innerHTML=logo+'<p>월드컵을 불러오고 있어요.</p>'
+    try{
+      const cup=await api('/'+key[1])
+      if(run!==version)return
+      loadCup(cup)
+    }catch(e){if(run===version)openError(e.message==='404');return}
+  }else{
+    const m=location.hash.match(/^#(gift-[a-z0-9]+-([0-9.]+))$/)
+    if(!m)return openError(true)
+    selected=m[2].split('.').map(v=>stock.findIndex(x=>x.id===Number(v)))
+    if(!valid()||new Set(selected).size!==selected.length||selected.includes(-1))return openError(true)
+    id=m[1]
+  }
+  if(saved())return go(4)
+  if(role()==='friend')return chooseRole(2)
+  if(role()==='creator')return chooseRole(1)
+  go(5)
+}
+function start(){historyIds=[];sending=false;if(saved())return go(4);round=selected.slice();next=[];losers={};game=1;pending=null;locked=false;go(3)}
+function duel(){let size=round.length+next.length*2,count=selected.length-1
+return '<div class="progress">'+Array.from({length:count},(_,j)=>'<i class="'+(j<game?'done':'')+'"></i>').join('')+'</div>'+title(pending===null?'둘 중 어떤 선물을<br>더 받고 싶나요?':sending?'결과를 저장하고 있어요':'선택을 확인하지 못했어요',pending===null?'선물 하나를 눌러 주세요.':nameOf(pending)+' 선택을 확인하고 있어요.')+'<div class="grid duel">'+round.slice(0,2).map(i=>btn(pic(i)+nameOf(i),'choose('+i+')','item '+(pending===i?'active':''),pending!==null)).join('')+'</div>'+(sending?'<p>잠시만 기다려 주세요.</p>':pending!==null?note('연결 상태를 확인한 뒤 다시 시도해 주세요.')+cta('선택 다시 보내기','retry()'):'<p class="center">'+(size===2?'이번 선택으로 우승 선물이 정해져요.':'선택한 선물이 다음 라운드에 진출해요.')+'</p>')}
+function results(){let r=saved(),back=r||visitor?'':btn('공유 화면으로','go(2)','link')
+if(!r)return title('아직 월드컵이 끝나지 않았어요','친구가 결승까지 마치면 결과가 나와요.')+'<div class="big"><div class="art">'+icon(5)+'</div></div>'+row('생일 선물',summary()+' · 후보 '+selected.length+'개')+row('진행 상태','결과 대기 중')+(notice?note(notice):'')+back+btn('역할 선택','go(5)','link')
+return title('이번 월드컵의 우승 선물')+'<div class="result center big"><strong>✦ 우승 ✦</strong>'+pic(r.winner)+'<b>'+nameOf(r.winner)+'</b><div>'+link(r.winner,'카카오톡 선물하기에서 보기')+'</div></div>'+[2,4,8].filter(k=>r.losers[k]).map(k=>row(k===2?'준우승':'공동 '+(k/2+1)+'위',r.losers[k].map(i=>link(i,nameOf(i))).join('<br>'))).join('')+'<p class="line">'+(selected.length>2?'같은 라운드에서 탈락한 선물은 공동 순위예요.<br>':'')+'구매 전 가격과 판매 여부를 확인해 주세요.</p>'+back}
+function draw(){let st=['조건 설정','후보 선택','링크 공유','대결','결과 확인','역할 선택'][step];if(step===3){let k=round.length+2*next.length;st=(k===2?'결승':k+'강')+'　'+game+' / '+(selected.length-1)}
+$('app').innerHTML='<header>'+logo+'<b>'+st+'</b></header>'+[setup,list,shareScreen,duel,results,roles][step]();if(!step)check()}
+$('demo').onchange=function(){let v=this.selectedIndex;history.replaceState(null,'',location.href.split('#')[0]);reset();this.selectedIndex=v;issue=v;if(v===2){cats=["리빙"];budget=12000;return go(1)}if(v===3){selected=[0,1,2];return go(1)}if(v>=4){selected=[0,1,2,3];create();if(v===4){notice='공유를 취소했어요. 같은 링크를 다시 공유할 수 있어요.';draw()}if(v===5){start();round=[0,2];game=3;losers={4:[1,3]};choose(0)}if(v===6)go(4);return}go(0)}
+addEventListener('hashchange',init);addEventListener('storage',e=>{if(!serverMode()&&e.key===id&&saved())go(4)});init()
+</script></html>
